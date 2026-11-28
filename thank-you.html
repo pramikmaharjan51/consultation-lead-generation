@@ -823,8 +823,19 @@
         .logo-icon{background:linear-gradient(150deg,#dcf7a4,#a8d24a)}
         .thank-you .video-container{width:min(100%,360px);aspect-ratio:9/16}
         html{scroll-behavior:smooth}
+    
+        .thank-you{padding:38px 0 60px!important}
+        .thank-you h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin-bottom:12px;text-transform:none}
+        .thank-you> .container>p{font-size:1rem;line-height:1.6;margin:0 auto 22px}
+        .schedule-panel{max-width:1040px;margin:0 auto 48px;padding:16px;border:1px solid var(--border-color);background:var(--card-bg);border-radius:8px}
+        #cal-booker{width:100%;min-width:0;overflow:auto}
+        .schedule-fallback{display:inline-block;margin:16px 0;color:var(--primary);font-size:.9rem;font-weight:700}
+        #schedule-status{color:var(--primary);font-weight:700}
+        .watch-title{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 10px;text-transform:none}
+        .thank-you .watch-note{font-size:.9rem;margin-bottom:22px}
+        @media(max-width:600px){.schedule-panel{padding:8px}.thank-you{padding:28px 0 40px!important}}
     </style>
-</head>
+<script>window.dataLayer=window.dataLayer||[];window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.dpCampaign={};try{window.dpCampaign=JSON.parse(sessionStorage.getItem('dp_campaign')||'{}')}catch(e){}window.dpTrack=function(event){window.dataLayer.push({event,...window.dpCampaign});if(typeof window.gtag==='function')window.gtag('event',event,window.dpCampaign);if(typeof window.fbq==='function'&&event==='audit_lead_confirmed')window.fbq('track','Lead');if(typeof window.fbq==='function'&&event==='consultation_scheduled')window.fbq('track','Schedule')};try{if(sessionStorage.getItem('dp_audit_pending')==='1'){sessionStorage.removeItem('dp_audit_pending');dpTrack('audit_lead_confirmed')}}catch(e){}</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body>
 <header>
         <div class="container header-content">
@@ -851,15 +862,17 @@
             <div class="thank-you-tag">
                 <span>●</span> REQUEST RECEIVED
             </div>
-            <h1>CONGRATULATIONS!</h1>
-            <p>Thank you for taking the first step. Watch this short video, then message me on WhatsApp to arrange your consultation.</p>
+            <h1>Choose your <span style="color:var(--text-color)">consultation time.</span></h1>
+            <p>Step 2 of 2 · Choose an available time below for your free 30-minute business audit. Your appointment is confirmed only when you complete the calendar booking.</p>
             
+            <div class="schedule-panel"><div id="cal-booker" aria-label="Choose an available consultation time"></div><a class="schedule-fallback" id="cal-direct" href="https://cal.com/pramik-maharjan-95wd6v/free-estimate" target="_blank" rel="noopener">Open the booking calendar in a new tab ↗</a><div id="schedule-status" role="status" aria-live="polite"></div></div>
+            <h2 class="watch-title">Before our call.</h2><p class="watch-note">Watch this short introduction. If you have questions, message me on WhatsApp.</p>
             <div class="video-container">
                 <iframe src="https://www.youtube-nocookie.com/embed/8P3t4GxP3Yk?playsinline=1&amp;rel=0" title="Free Consultation Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <!-- WhatsApp Link: Pre-filled with "Free AI Marketing Consultation" -->
-            <a href="https://wa.me/9779803812716?text=Hi,%20I%20just%20booked%20a%20Free%20AI%20Marketing%20Consultation.%20Here%20are%20my%20details." target="_blank" class="btn btn-whatsapp">
+            <a href="https://wa.me/9779803812716?text=Hi,%20I%20would%20like%20help%20with%20my%20free%20business%20audit%20consultation." target="_blank" class="btn btn-whatsapp">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                 Message on WhatsApp
             </a>
@@ -871,5 +884,8 @@
             <p>&copy; 2026 Pramik Maharjan. All rights reserved.</p>
         </div>
     </footer>
-</body>
+<script>
+(function(C,A,L){let p=function(a,ar){a.q.push(ar)};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];let script=d.createElement('script');script.src=A;script.async=true;d.head.appendChild(script);cal.loaded=true}if(ar[0]===L){const api=function(){p(api,arguments)};const n=ar[1];api.q=api.q||[];if(typeof n==='string'){cal.ns[n]=cal.ns[n]||api;p(cal.ns[n],ar);p(cal,['initNamespace',n])}else p(cal,ar);return}p(cal,ar)}})(window,'https://app.cal.com/embed/embed.js','init');
+const direct=document.getElementById('cal-direct');const url=new URL(direct.href);for(const [k,v] of Object.entries(window.dpCampaign)){if(/^utm_(source|medium|campaign|content|term)$/.test(k)&&typeof v==='string')url.searchParams.set(k,v)}direct.href=url.href;direct.addEventListener('click',()=>dpTrack('calendar_open'));Cal('init','audit',{origin:'https://app.cal.com'});Cal.ns.audit('inline',{elementOrSelector:'#cal-booker',calLink:'pramik-maharjan-95wd6v/free-estimate',config:{layout:'month_view',theme:'dark',...window.dpCampaign}});Cal.ns.audit('ui',{theme:'dark',cssVarsPerTheme:{dark:{'cal-brand':'#c8f169'},light:{'cal-brand':'#101010'}},layout:'month_view'});let scheduled=false;function booked(){if(scheduled)return;scheduled=true;document.getElementById('schedule-status').textContent='Your consultation has been scheduled. Check your email for confirmation.';dpTrack('consultation_scheduled')}Cal.ns.audit('on',{action:'bookingSuccessfulV2',callback:booked});Cal.ns.audit('on',{action:'bookingSuccessful',callback:booked});
+</script></body>
 </html>

@@ -535,9 +535,10 @@
         }
 
         .video-container {
-            max-width: 800px;
+            max-width: 360px;
+            width: 100%;
             margin: 0 auto 48px auto;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 9 / 16;
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             display: flex;
@@ -805,7 +806,7 @@
         }
     
         .thank-you { display:block !important; min-height:70vh; }
-        .thank-you .video-container { width:min(100%,800px); aspect-ratio:16/9; }
+        .thank-you .video-container { width:min(100%,360px); aspect-ratio:9/16; }
         @media(max-width:700px){ header .nav-links{display:none!important;} .thank-you{padding:90px 0 70px!important;} }
     </style>
 </head>
@@ -846,12 +847,7 @@
             <p>Your request has been received. Watch the short video below, then message me on WhatsApp for the next steps.</p>
             
             <div class="video-container">
-                <!-- ========================================== -->
-                <!-- VIMEO VIDEO EMBED -->
-                <!-- Replace YOUR_VIMEO_VIDEO_ID with your actual Vimeo ID -->
-                <!-- ========================================== -->
-                <p style="color: var(--text-muted); font-weight: 400;">[ YOUR VIMEO VIDEO WILL GO HERE ]</p>
-                <!-- Example: <iframe src="https://player.vimeo.com/video/YOUR_VIMEO_VIDEO_ID?badge=0&autopause=0&player_id=0&app_id=58479" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Free Consultation Video"></iframe> -->
+                <iframe src="https://www.youtube-nocookie.com/embed/8P3t4GxP3Yk?playsinline=1&amp;rel=0" title="Free Consultation Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <!-- WhatsApp Link: Pre-filled with "Free AI Marketing Consultation" -->

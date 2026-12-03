@@ -43,6 +43,35 @@ body{overflow-x:hidden;font-size:15px}
 @media(max-width:550px){html{scroll-padding-top:76px}.wrap{width:calc(100% - 32px)}.nav{min-height:60px;gap:7px}.brand{white-space:normal;font-size:.76rem;line-height:1.1;min-width:0}.brand svg{flex-shrink:0}.nav .btn{flex-shrink:0;font-size:.69rem;padding:8px 9px;min-height:38px}.hero{padding:26px 0 32px}.hero-grid{gap:24px}.pitch h1{font-size:clamp(2rem,8.2vw,2.75rem);line-height:1.12;margin:13px 0}.pitch>p{font-size:.95rem}.checks{margin:14px 0;gap:7px;font-size:.88rem}.actions{margin:18px 0 10px}.actions .btn{flex:1 1 auto;font-size:.8rem;padding:10px 12px}.booking-card{padding:19px}.fd-form-content>[data-ff-el=fields]>.form-group:nth-child(3),.fd-form-content>[data-ff-el=fields]>.form-group:nth-child(4){grid-column:1/-1}.form-group input:not([name=confirm_email_address]),.form-group textarea{font-size:16px}.section{padding:36px 0}.closing-card{padding:22px}.mobile-book.hidden{visibility:hidden}.footer{padding-bottom:84px}}
 @media(max-width:340px){.nav .btn{font-size:.65rem}.brand{font-size:.67rem}.wrap{width:calc(100% - 24px)}.fd-form-content>[data-ff-el=fields]{grid-template-columns:1fr}}
 .advisor{display:flex;align-items:center;gap:13px;margin:19px 0 0}.advisor img{object-fit:cover;object-position:center 30%;border-radius:8px;border:1px solid #42423c;flex-shrink:0}.advisor strong,.advisor span,.advisor small{display:block;line-height:1.45}.advisor strong{font-size:.95rem}.advisor span{color:var(--muted);font-size:.83rem}.advisor small{color:var(--lime);font-size:.72rem}.pitch h1{font-size:clamp(2.1rem,3.8vw,3.45rem)}.checks{gap:6px;margin:14px 0}.actions{margin:16px 0 10px}.hero{padding:clamp(20px,4vh,44px) 0}.advisor[hidden]{display:none}@media(max-width:550px){.advisor{margin:14px 0}.pitch h1{font-size:clamp(2rem,8vw,2.6rem)}}
+
+/* Audit-led hero: prioritize the offer, retain comfortable form controls. */
+@media (min-width:901px){
+  .hero>.wrap{width:min(1200px,calc(100% - 64px))}
+  .hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,4.8vw,72px);align-items:center}
+  .pitch h1{font-size:clamp(2.6rem,4.55vw,4.55rem);line-height:1.04;letter-spacing:-.04em;margin:20px 0}
+  .pitch>p{font-size:1.12rem;line-height:1.65;max-width:570px}
+  .pitch .eyebrow{font-size:.76rem}
+  .checks{font-size:1.02rem;gap:9px;margin:22px 0}
+  .advisor{margin:22px 0 0;gap:14px}
+  .advisor img{width:72px;height:72px}
+  .actions{margin:23px 0 12px}
+  .booking-card{width:100%;max-width:460px;justify-self:end;padding:clamp(18px,1.8vw,24px)}
+  .booking-card h2{font-size:clamp(1.6rem,2.15vw,2rem);margin:9px 0 6px}
+  .booking-card>.intro{font-size:.82rem;margin-bottom:13px}
+  .booking-card .form-group{margin-bottom:10px}
+  .booking-card .form-group input:not([name=confirm_email_address]){min-height:44px;font-size:.94rem}
+  .booking-card .form-group textarea{min-height:62px;font-size:.94rem}
+  .booking-card .fd-btn{min-height:46px}
+  .booking-card .form-note{font-size:.71rem}
+}
+@media (min-width:901px) and (max-width:1050px){
+  .hero>.wrap{width:calc(100% - 48px)}
+  .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px}
+  .pitch h1{font-size:clamp(2.45rem,4.25vw,3.25rem)}
+  .pitch>p{font-size:1rem}
+  .checks{font-size:.94rem}
+}
+
 </style><script>window.dataLayer=window.dataLayer||[];window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};(()=>{const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];let campaign={};try{campaign=JSON.parse(sessionStorage.getItem('dp_campaign')||'{}');const p=new URLSearchParams(location.search);for(const k of keys){const v=p.get(k);if(v)campaign[k]=v.slice(0,150)}sessionStorage.setItem('dp_campaign',JSON.stringify(campaign))}catch(e){}window.dpTrack=(event)=>{window.dataLayer.push({event,...campaign});if(typeof window.gtag==='function')window.gtag('event',event,campaign);if(typeof window.fbq==='function'&&event==='audit_lead_confirmed')window.fbq('track','Lead');if(typeof window.fbq==='function'&&event==='consultation_scheduled')window.fbq('track','Schedule')};window.dpCampaign=campaign;})();</script><script defer src="/_vercel/insights/script.js"></script><script>(function (w, d, t, h, s, n) {
             w.FlodeskObject = n;
             var fn = function () {

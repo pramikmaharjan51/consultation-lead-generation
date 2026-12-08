@@ -22,7 +22,7 @@ fbq('track', 'PageView');
     <meta name="robots" content="noindex, nofollow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Phudu:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
 
         /* =========================================
@@ -535,7 +535,7 @@ fbq('track', 'PageView');
         }
 
         .thank-you h1 {
-            font-size: 4rem; /* Slightly reduced to fit "CONGRATULATIONS!" better */
+            font-size: 4rem; /* Slightly reduced to fit "REQUEST RECEIVED<span style="color:var(--primary)">.</span>" better */
             margin-bottom: 24px;
             color: var(--primary);
             line-height: 1.1;
@@ -550,9 +550,10 @@ fbq('track', 'PageView');
         }
 
         .video-container {
-            max-width: 800px;
+            max-width: 360px;
+            width: 100%;
             margin: 0 auto 48px auto;
-            aspect-ratio: 16 / 9;
+            aspect-ratio: 9 / 16;
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             display: flex;
@@ -822,8 +823,91 @@ fbq('track', 'PageView');
         .thank-you { display:block !important; min-height:70vh; }
         .thank-you .video-container { width:min(100%,360px); aspect-ratio:9/16; }
         @media(max-width:700px){ header .nav-links{display:none!important;} .thank-you{padding:90px 0 70px!important;} }
-    </style>
-</head>
+    
+        :root{--primary:#c8f169;--bg-color:#101010;--card-bg:#171717;--text-color:#f4f1ea;--text-muted:#a6a39b;--border-color:#30302e;--font-heading:'Phudu','Manrope',sans-serif;--font-body:'Manrope',Arial,sans-serif;}
+        header{background:rgba(16,16,16,.92);backdrop-filter:blur(18px)}
+        .logo-text{font-family:var(--font-heading);font-size:1rem}
+        .thank-you{padding:65px 0 75px!important}
+        .thank-you h1{font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.045em}
+        .thank-you-tag{font-family:'DM Mono',monospace;letter-spacing:.14em}
+        .thank-you::before{background:radial-gradient(circle,rgba(200,241,105,.09),transparent 70%)}
+        .btn{font-family:var(--font-body);text-transform:none;letter-spacing:0;font-weight:800}
+        .btn-whatsapp{background:var(--primary);border-color:var(--primary);color:#101010;border-radius:4px;box-shadow:none}
+        .btn-whatsapp svg{fill:#101010}
+        .btn-whatsapp:hover{background:#a8d24a;color:#101010;border-color:#a8d24a;box-shadow:none}
+        .logo-icon{background:linear-gradient(150deg,#dcf7a4,#a8d24a)}
+        .thank-you .video-container{width:min(100%,360px);aspect-ratio:9/16}
+        html{scroll-behavior:smooth}
+    
+        .thank-you{padding:38px 0 60px!important}
+        .thank-you h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin-bottom:12px;text-transform:none}
+        .thank-you> .container>p{font-size:1rem;line-height:1.6;margin:0 auto 22px}
+        .schedule-panel{max-width:1040px;margin:0 auto 48px;padding:16px;border:1px solid var(--border-color);background:var(--card-bg);border-radius:8px}
+        #cal-booker{width:100%;min-width:0;overflow:auto}
+        .schedule-fallback{display:inline-block;margin:16px 0;color:var(--primary);font-size:.9rem;font-weight:700}
+        #schedule-status{color:var(--primary);font-weight:700}
+        .watch-title{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 10px;text-transform:none}
+        .thank-you .watch-note{font-size:.9rem;margin-bottom:22px}
+        @media(max-width:600px){.schedule-panel{padding:8px}.thank-you{padding:28px 0 40px!important}}
+    
+/* Video-first confirmation experience */
+.thank-you{padding:clamp(24px,4vh,48px) 0!important;min-height:calc(100svh - 120px);display:flex!important;align-items:center}
+.confirmation-layout{width:min(100%,1040px);display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;text-align:left}
+.video-side{min-width:0;text-align:center}
+.thank-you .video-container{width:min(100%,330px,calc((100svh - 165px)*.5625));min-width:180px;aspect-ratio:9/16;margin:0 auto 10px;box-shadow:0 15px 45px #0005;background:#0a0a0a}
+.thank-you .video-note{font-size:.72rem;line-height:1.45;color:var(--text-muted);margin:0 auto;text-align:center}
+.confirmation-copy{min-width:0}
+.confirmation-copy .thank-you-tag{margin-bottom:12px;font-size:.71rem;letter-spacing:.1em}
+.confirmation-copy h1{font-size:clamp(2.2rem,4.5vw,3.9rem);color:var(--text-color);letter-spacing:-.045em;line-height:1.05;text-transform:none;margin:0 0 14px}
+.confirmation-copy h1 span{color:var(--primary)}
+.confirmation-copy>p{font-size:1rem;line-height:1.65;margin:0 0 22px;max-width:460px}
+.next-step{padding:22px;background:var(--card-bg);border:1px solid var(--border-color);border-top:2px solid var(--primary);border-radius:8px}
+.step-label{font:400 .69rem 'DM Mono',monospace;color:var(--primary);letter-spacing:.08em}
+.next-step h2{font-size:clamp(1.65rem,2.6vw,2.15rem);text-transform:none;letter-spacing:-.03em;margin:10px 0}
+.next-step p{font-size:.87rem;line-height:1.55;margin:0 0 16px}
+.schedule-button{width:100%;padding:13px 16px;min-height:46px;font-size:.95rem;border-radius:4px}
+.whatsapp-link{display:block;text-align:center;font-size:.82rem;text-decoration:none;color:var(--text-muted);margin-top:13px}
+.whatsapp-link:hover{color:var(--primary)}
+.reassurance{font-size:.77rem;margin-top:16px;color:var(--text-muted)}
+#schedule-status:not(:empty){margin-top:12px;font-size:.85rem}
+@media(max-width:760px){.thank-you{min-height:0;padding:24px 0 40px!important}.confirmation-layout{grid-template-columns:1fr;gap:20px;max-width:500px}.thank-you .video-container{width:min(100%,280px,calc(62svh * .5625));min-width:0}.confirmation-copy{text-align:center}.confirmation-copy>p{margin-left:auto;margin-right:auto}.next-step{text-align:left;padding:18px}.confirmation-copy h1{font-size:clamp(2.15rem,8vw,3rem)}.nav-links{display:none}}
+
+.video-actions{width:min(100%,330px,calc((100svh - 240px)*.5625));min-width:180px;margin:0 auto;display:grid;gap:8px}
+.thank-you .video-container{width:min(100%,330px,calc((100svh - 240px)*.5625));margin-bottom:10px}
+.video-whatsapp{width:100%;min-height:44px;padding:10px 12px;background:#25D366;color:#101010;border-color:#25D366;font-size:.88rem;text-transform:none;letter-spacing:0;font-weight:800}
+.video-whatsapp:hover{background:#1fb957;color:#101010;border-color:#1fb957}
+.sound-button{font:700 .83rem var(--font-body);padding:10px;border-radius:4px;border:1px solid var(--border-color);color:var(--text-color);background:var(--card-bg);cursor:pointer}
+.sound-button[hidden]{display:none}
+@media(max-width:760px){.video-actions,.thank-you .video-container{width:min(100%,280px,calc(58svh * .5625));min-width:0}}
+.video-container video{width:100%;height:100%;display:block;object-fit:contain;background:#0a0a0a}
+
+/* Larger video, quieter supporting copy */
+.thank-you{padding:clamp(12px,2vh,24px) 0!important;min-height:calc(100svh - 105px)}
+.confirmation-layout{width:min(100%,980px);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,54px)}
+.video-side{--video-width:min(100%,440px,max(260px,calc((100svh - 150px)*.5625)))}
+.thank-you .video-container,.video-actions{width:var(--video-width);max-width:100%;min-width:0}
+.thank-you .video-container{aspect-ratio:9/16;margin-bottom:10px}
+.confirmation-copy{max-width:390px}
+.confirmation-copy .thank-you-tag{font-size:.65rem;margin-bottom:10px}
+.confirmation-copy h1{font-size:clamp(1.75rem,2.7vw,2.55rem);line-height:1.12;margin-bottom:12px}
+.confirmation-copy>p{font-size:.875rem;line-height:1.6;margin-bottom:18px}
+.next-step{padding:18px}
+.next-step h2{font-size:1.35rem;line-height:1.2;margin:8px 0}
+.next-step p{font-size:.8rem;line-height:1.55;margin-bottom:13px}
+.schedule-button{font-size:.88rem;min-height:44px;padding:11px 14px}
+.reassurance{font-size:.72rem;margin-top:12px}
+@media(max-width:760px){.thank-you{padding:16px 0 32px!important;min-height:0}.confirmation-layout{grid-template-columns:minmax(0,1fr);gap:24px;max-width:500px}.video-side{--video-width:min(100%,400px,calc(76svh * .5625))}.confirmation-copy{width:100%;max-width:400px;margin:auto;text-align:center}.confirmation-copy h1{font-size:clamp(1.65rem,6vw,2.1rem)}.confirmation-copy>p{font-size:.86rem;margin-left:auto;margin-right:auto}.next-step{text-align:left;padding:16px}}
+.sound-button{background:var(--primary);color:#101010;border-color:var(--primary);font-weight:800;min-height:44px;width:100%}.sound-button:hover{background:var(--primary)}
+
+/* Spacious responsive Calendly booking popup */
+.calendly-overlay .calendly-popup{position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;width:calc(100vw - 64px)!important;max-width:1440px!important;min-width:0!important;height:calc(100vh - 64px)!important;height:calc(100dvh - 64px)!important;max-height:none!important;min-height:0!important}
+.calendly-overlay .calendly-popup .calendly-popup-content{width:100%!important;height:100%!important;overflow:auto!important;border-radius:12px}
+.calendly-overlay .calendly-popup iframe{display:block!important;width:100%!important;height:100%!important;min-width:0!important;border:0!important}
+@media(max-width:760px){.calendly-overlay .calendly-popup{top:44px!important;left:0!important;transform:none!important;width:100vw!important;max-width:none!important;height:calc(100vh - 44px)!important;height:calc(100dvh - 44px)!important}.calendly-overlay .calendly-popup .calendly-popup-content{border-radius:0}.calendly-overlay .calendly-popup-close{position:fixed!important;top:12px!important;right:16px!important;z-index:10001!important}}
+.booked-details[hidden]{display:none!important}.booked-details{margin-top:18px}.booked-details h3{font-size:1.55rem;margin:6px 0 10px;color:var(--primary);line-height:1.2}.booked-details .prep-note{border:1px solid var(--border-color);padding:12px;margin:12px 0;border-radius:6px}.prep-note p{margin:6px 0 0}.booking-next-action{position:fixed!important;left:16px;top:10px;z-index:10002!important;background:#c8f169;color:#101010;border:0;border-radius:6px;font:700 13px 'Manrope',sans-serif;padding:10px 16px;cursor:pointer;box-shadow:0 4px 16px #0005}.booking-next-action:focus-visible{outline:2px solid white;outline-offset:2px}.booking-next-action[hidden]{display:none!important}
+.invitation-actions{display:grid;gap:8px;margin:12px 0}.invitation-actions a{width:100%;min-height:44px;font-size:.86rem}.invite-note{font-size:.74rem!important;color:var(--text-muted);line-height:1.5}.booked-details h3:focus{outline:none}
+</style>
+<script>window.dataLayer=window.dataLayer||[];window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.dpCampaign={};try{window.dpCampaign=JSON.parse(sessionStorage.getItem('dp_campaign')||'{}')}catch(e){}window.dpTrack=function(event){window.dataLayer.push({event,...window.dpCampaign});if(typeof window.gtag==='function')window.gtag('event',event,window.dpCampaign);if(typeof window.fbq==='function'&&event==='audit_lead_confirmed')window.fbq('track','Lead');if(typeof window.fbq==='function'&&event==='consultation_scheduled')window.fbq('track','Schedule')};try{if(sessionStorage.getItem('dp_audit_pending')==='1'){sessionStorage.removeItem('dp_audit_pending');dpTrack('audit_lead_confirmed')}}catch(e){}</script><script defer src="/_vercel/insights/script.js"></script><link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css"><script defer src="https://assets.calendly.com/assets/external/widget.js"></script></head>
 <body>
 <!-- Meta Pixel noscript fallback -->
 <noscript><img height="1" width="1" style="display:none" alt=""
@@ -833,7 +917,7 @@ src="https://www.facebook.com/tr?id=3042990252700723&ev=PageView&noscript=1"
 <header>
         <div class="container header-content">
             <!-- LOGO -->
-            <a href="#" class="logo-area">
+            <a href="/" class="logo-area">
                 <div class="logo-icon">
                     <span class="logo-icon-text">P</span>
                     <div class="logo-icon-dot"></div>
@@ -844,41 +928,38 @@ src="https://www.facebook.com/tr?id=3042990252700723&ev=PageView&noscript=1"
             </a>
             
             <!-- NAVIGATION LINKS -->
-            <nav class="nav-links">
-                <a href="#">Services</a>
-                <a href="#">Work</a>
-                <a href="#">Clients</a>
-                <a href="#process">Process</a>
-                <a href="#">About</a>
-                <a href="#">FAQ</a>
-            </nav>
+            <nav class="nav-links"><a href="/">Consultation</a><a href="https://www.pramikmaharjan.com.np/">Portfolio</a><a href="/#process">Process</a><a href="/#faq">FAQ</a></nav>
 
-            <a href="#booking" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Let's talk ↗</a>
+            <a href="/#booking" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Let's talk ↗</a>
         </div>
     </header>
-<main>
-<section class="thank-you" id="thankYouPage">
-        <div class="container">
-            <div class="thank-you-tag">
-                <span>●</span> REQUEST RECEIVED
-            </div>
-            <h1>CONGRATULATIONS!</h1>
-            <p>Your request has been received. Watch the short video below, then message me on WhatsApp for the next steps.</p>
-            
-            <div class="video-container"><video src="/media/d397cf60/consultation-intro.mp4" controls playsinline preload="metadata" aria-label="Your personal consultation introduction" style="width:100%;height:100%;display:block;object-fit:contain;background:#0a0a0a"></video></div>
-
-            <!-- WhatsApp Link: Pre-filled with "Free AI Marketing Consultation" -->
-            <a href="https://wa.me/9779803812716?text=Hi,%20I%20just%20booked%20a%20Free%20AI%20Marketing%20Consultation.%20Here%20are%20my%20details." target="_blank" class="btn btn-whatsapp">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                Message on WhatsApp
-            </a>
-        </div>
-    </section>
-</main>
+<main><section class="thank-you" id="thankYouPage"><div class="container confirmation-layout"><div class="video-side"><div class="video-container"><video id="native-intro" src="/media/d397cf60/consultation-intro.mp4" preload="auto" playsinline controls aria-label="Your personal consultation introduction"></video></div><div class="video-actions"><button class="sound-button" id="video-sound" type="button">▶ Play with sound</button><a class="btn video-whatsapp" href="https://wa.me/9779803812716?text=Hi%2C%20I%20have%20requested%20a%20free%20business%20audit%20and%20would%20like%20to%20arrange%20my%20consultation." target="_blank" rel="noopener" id="video-whatsapp"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.8A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.3 7.4c-.9.4-1.2 1.3-.8 2.4 1 2.7 3.1 4.9 5.8 5.8 1.1.4 2 0 2.4-.8l.3-.8-2.5-1.3-.9 1c-1.4-.6-2.6-1.8-3.2-3.2l1-.9-1.3-2.5-.8.3Z" fill="currentColor"/></svg> Message on WhatsApp ↗</a><p class="video-note" id="video-note">Press play to watch with sound.</p><a href="https://consultation-lead-generation.vercel.app/media/d397cf60/consultation-intro.mp4" target="_blank" rel="noopener" style="font-size:.75rem;color:var(--text-muted,#a6a39b);text-decoration:underline">Open video directly ↗</a></div></div><div class="confirmation-copy"><div class="thank-you-tag"><span>●</span> REQUEST RECEIVED · STEP 2 OF 2</div><h1>You're one step <span>closer.</span></h1><p>Your free audit request is received. Watch the video, then choose your consultation time.</p><div class="next-step"><span class="step-label">NEXT STEP / FREE CONSULTATION</span><h2>Choose your time.</h2><p>Book an available time through Calendly to confirm your consultation.</p><a class="btn schedule-button" id="calendly-book" href="https://calendly.com/digitalpramik/free-consultation-call" target="_blank" rel="noopener">Schedule on Calendly ↗</a><div id="schedule-status" role="status" aria-live="polite"></div><section class="booked-details" id="booked-details" hidden><span class="step-label">WHAT HAPPENS NEXT</span><h3 tabindex="-1">You're booked!</h3><p>Your appointment details and meeting link are provided by Calendly in your confirmation email. Open the inbox for the email address you booked with. If the invitation is not visible yet, check spam or contact me directly.</p><div class="invitation-actions"><a class="btn schedule-button" id="open-gmail-inbox" href="https://mail.google.com/mail/u/0/#inbox" target="_self">Open Gmail inbox ↗</a><a class="btn btn-outline" href="https://calendar.google.com/calendar/u/0/r" target="_self">Open Google Calendar ↗</a></div><p class="invite-note">If Gmail opens a different account, switch to the email address you booked with. Using another email provider? Open your usual inbox and look for the Free Consultation Call invitation.</p><div class="prep-note"><strong>Before our call</strong><p>Have your business website or social profiles, your main growth challenge, and your goals ready. This helps us make the most of your consultation.</p></div><a class="btn video-whatsapp" href="https://wa.me/9779803812716?text=Hi%2C%20I%20have%20booked%20my%20free%20consultation%20and%20would%20like%20the%20meeting%20details." target="_blank" rel="noopener">Contact me on WhatsApp ↗</a><a class="btn btn-outline" href="https://www.pramikmaharjan.com.np/" style="margin-top:8px;width:100%">Explore my portfolio ↗</a></section></div><div class="reassurance">Personalized advice · No payment · No obligation</div></div></div></section></main>
 <footer>
         <div class="container">
-            <p>&copy; 2024 Pramik Maharjan. All rights reserved.</p>
+            <p>&copy; 2026 Pramik Maharjan. All rights reserved.</p>
         </div>
     </footer>
-</body>
+<script>
+const bookingLink=document.getElementById('calendly-book');const bookingUrl=new URL(bookingLink.href);bookingUrl.searchParams.set('background_color','101010');bookingUrl.searchParams.set('text_color','f4f1ea');bookingUrl.searchParams.set('primary_color','c8f169');for(const [k,v] of Object.entries(window.dpCampaign||{})){if(/^utm_(source|medium|campaign|content|term)$/.test(k)&&typeof v==='string')bookingUrl.searchParams.set(k,v)}bookingLink.href=bookingUrl.href;bookingLink.addEventListener('click',function(e){if(typeof window.dpTrack==='function')dpTrack('calendar_open');if(window.Calendly&&typeof Calendly.initPopupWidget==='function'){e.preventDefault();Calendly.initPopupWidget({url:bookingUrl.href})}});let scheduled=false;window.addEventListener('message',function(e){if(e.origin!=='https://calendly.com'||e.data?.event!=='calendly.event_scheduled'||scheduled)return;const overlay=document.querySelector('.calendly-overlay'),frame=overlay?.querySelector('iframe');if(!frame||e.source!==frame.contentWindow)return;scheduled=true;document.querySelector('.thank-you-tag').textContent='✓ CONSULTATION CONFIRMED';document.querySelector('.confirmation-copy h1').textContent='See you at our consultation.';document.querySelector('.confirmation-copy > p').textContent='Your booking is confirmed. Here is how to prepare for our call.';const step=document.querySelector('.next-step');step.querySelector('.step-label').textContent='BOOKING COMPLETE';step.querySelector('h2').hidden=true;step.querySelector(':scope > p').hidden=true;bookingLink.hidden=true;bookingLink.style.display='none';document.getElementById('booked-details').hidden=false;document.getElementById('schedule-status').textContent='Your consultation is scheduled.';document.getElementById('native-intro')?.pause();if(typeof window.dpTrack==='function')dpTrack('consultation_scheduled');const close=overlay.querySelector('.calendly-popup-close');if(typeof window.Calendly?.closePopupWidget==='function')window.Calendly.closePopupWidget();else if(close)close.click();const details=document.getElementById('booked-details');details.scrollIntoView({behavior:'smooth',block:'center'});details.querySelector('h3').focus({preventScroll:true})});
+</script><script>
+(()=>{const button=document.getElementById('video-sound'),note=document.getElementById('video-note'),video=document.getElementById('native-intro');
+const local='/media/d397cf60/consultation-intro.mp4';
+const direct='https://consultation-lead-generation.vercel.app'+local;
+const urls=[local,direct];
+let index=0,busy=false,objectURL=null,requested=false;
+function status(message,label='▶ Play with sound'){button.hidden=false;button.disabled=false;button.textContent=label;note.textContent=message}
+function playing(){button.hidden=true;button.disabled=false;note.textContent=''}
+async function recover(){if(busy)return;busy=true;button.disabled=true;button.hidden=false;button.textContent='Loading video…';note.textContent='Loading the original video…';
+try{if(index===0){index=1;video.src=direct;video.load();return}
+if(index===1){index=2;let blob;for(const url of [direct,local]){try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.blob();if(data.size!==15579085)throw Error('Incomplete video');blob=data;break}catch(e){}}
+if(!blob)throw Error('Video unavailable');if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));video.src=objectURL;video.load();return}
+status('The video could not load. You can open the original MP4 directly below.','↻ Retry video');
+}catch(e){status('The video could not load. You can open the original MP4 directly below.','↻ Retry video')}finally{busy=false;button.disabled=false}}
+async function play(){requested=true;video.muted=false;video.volume=1;if(video.error){if(index>=2){index=0;video.src=local;video.load()}else{await recover();return}}try{await video.play();playing()}catch(e){if(video.error)recover();else status('Press play to watch with sound.')}}
+video.addEventListener('error',recover);
+video.addEventListener('loadeddata',()=>{status('Press play to watch with sound.');if(requested)play()});
+video.addEventListener('playing',playing);video.addEventListener('ended',()=>status('Watch again.','▶ Replay video'));button.addEventListener('click',play);
+if(video.error)recover();else status('Press play to watch with sound.');
+document.getElementById('video-whatsapp').addEventListener('click',()=>{if(typeof window.dpTrack==='function')dpTrack('whatsapp_click')});})();
+</script></body>
 </html>

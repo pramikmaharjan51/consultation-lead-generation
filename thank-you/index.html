@@ -820,7 +820,7 @@ fbq('track', 'PageView');
         }
     
         .thank-you { display:block !important; min-height:70vh; }
-        .thank-you .video-container { width:min(100%,800px); aspect-ratio:16/9; }
+        .thank-you .video-container { width:min(100%,360px); aspect-ratio:9/16; }
         @media(max-width:700px){ header .nav-links{display:none!important;} .thank-you{padding:90px 0 70px!important;} }
     </style>
 </head>
@@ -865,14 +865,7 @@ src="https://www.facebook.com/tr?id=3042990252700723&ev=PageView&noscript=1"
             <h1>CONGRATULATIONS!</h1>
             <p>Your request has been received. Watch the short video below, then message me on WhatsApp for the next steps.</p>
             
-            <div class="video-container">
-                <!-- ========================================== -->
-                <!-- VIMEO VIDEO EMBED -->
-                <!-- Replace YOUR_VIMEO_VIDEO_ID with your actual Vimeo ID -->
-                <!-- ========================================== -->
-                <p style="color: var(--text-muted); font-weight: 400;">[ YOUR VIMEO VIDEO WILL GO HERE ]</p>
-                <!-- Example: <iframe src="https://player.vimeo.com/video/YOUR_VIMEO_VIDEO_ID?badge=0&autopause=0&player_id=0&app_id=58479" width="100%" height="100%" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Free Consultation Video"></iframe> -->
-            </div>
+            <div class="video-container"><video src="/consultation-intro.mp4" controls playsinline preload="metadata" aria-label="Your personal consultation introduction" style="width:100%;height:100%;display:block;object-fit:contain;background:#0a0a0a"></video></div>
 
             <!-- WhatsApp Link: Pre-filled with "Free AI Marketing Consultation" -->
             <a href="https://wa.me/9779803812716?text=Hi,%20I%20just%20booked%20a%20Free%20AI%20Marketing%20Consultation.%20Here%20are%20my%20details." target="_blank" class="btn btn-whatsapp">

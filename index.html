@@ -72,6 +72,17 @@ body{overflow-x:hidden;font-size:15px}
   .checks{font-size:.94rem}
 }
 
+
+/* Portfolio callout — visible without competing with the booking CTA. */
+.portfolio-section{padding:0 0 42px}
+.portfolio-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:8px;background:linear-gradient(120deg,#191919,#131313)}
+.portfolio-copy{min-width:0}
+.portfolio-copy .eyebrow{margin-bottom:10px}
+.portfolio-copy h2{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;margin:0 0 10px}
+.portfolio-copy p{color:var(--muted);max-width:650px;font-size:.94rem}
+.portfolio-card>.btn{white-space:nowrap;flex-shrink:0}
+@media(max-width:700px){.portfolio-section{padding:0 0 30px}.portfolio-card{grid-template-columns:1fr;gap:18px}.portfolio-card>.btn{width:100%}}
+
 </style><script>window.dataLayer=window.dataLayer||[];window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};(()=>{const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];let campaign={};try{campaign=JSON.parse(sessionStorage.getItem('dp_campaign')||'{}');const p=new URLSearchParams(location.search);for(const k of keys){const v=p.get(k);if(v)campaign[k]=v.slice(0,150)}sessionStorage.setItem('dp_campaign',JSON.stringify(campaign))}catch(e){}window.dpTrack=(event)=>{window.dataLayer.push({event,...campaign});if(typeof window.gtag==='function')window.gtag('event',event,campaign);if(typeof window.fbq==='function'&&event==='audit_lead_confirmed')window.fbq('track','Lead');if(typeof window.fbq==='function'&&event==='consultation_scheduled')window.fbq('track','Schedule')};window.dpCampaign=campaign;})();</script><script defer src="/_vercel/insights/script.js"></script><script>(function (w, d, t, h, s, n) {
             w.FlodeskObject = n;
             var fn = function () {
@@ -114,7 +125,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 /></noscript>
 
-<header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="Pramik Maharjan home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="brandGrad" x2=".35" y2="1"><stop stop-color="#dcf7a4"/><stop offset="1" stop-color="#a8d24a"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#brandGrad)"/><path d="M17.2 33.6V14.4h8.1a6.7 6.7 0 0 1 0 13.4h-8.1" fill="none" stroke="#101010" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.4" cy="33" r="3" fill="#101010"/></svg><span>PRAMIK MAHARJAN<span class="accent">.</span></span></a><nav class="links" aria-label="Main navigation"><a href="#benefits">What you get</a><a href="#process">Process</a><a href="#faq">FAQ</a></nav><a class="btn primary" href="#booking">Free consultation ↗</a></div></header>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="Pramik Maharjan home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="brandGrad" x2=".35" y2="1"><stop stop-color="#dcf7a4"/><stop offset="1" stop-color="#a8d24a"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#brandGrad)"/><path d="M17.2 33.6V14.4h8.1a6.7 6.7 0 0 1 0 13.4h-8.1" fill="none" stroke="#101010" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.4" cy="33" r="3" fill="#101010"/></svg><span>PRAMIK MAHARJAN<span class="accent">.</span></span></a><nav class="links" aria-label="Main navigation"><a href="#benefits">What you get</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="https://pramikmaharjan.com.np/" target="_blank" rel="noopener">Portfolio ↗</a></nav><a class="btn primary" href="#booking">Free consultation ↗</a></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="hero-grid"><div class="pitch"><div class="eyebrow"><span class="dot"></span> Free personalized business audit</div><h1>Find what’s holding<br><span class="accent">your business back.</span></h1><p>Get a free, personalized review of your online presence and a clear plan for what to improve next. No generic templates.</p><ul class="checks"><li>Website &amp; online presence review</li><li>Marketing gaps and customer acquisition opportunities</li><li>Practical AI and automation recommendations</li><li>Prioritized next steps tailored to your business</li></ul><div class="advisor"><img src="https://i.imgur.com/8wZBmZx.jpeg" alt="Pramik Maharjan, web developer and digital marketer" width="68" height="68" decoding="async" onerror="this.hidden=true"><div><strong>Pramik Maharjan</strong><span>Web developer &amp; digital marketer</span><small>Google &amp; IBM training · Direct one-to-one support</small></div></div><div class="actions"><a class="btn primary" href="#booking">Claim my free audit ↗</a><a class="btn" href="#process">How it works ↓</a></div><div class="reassure">30-minute consultation · No payment · No obligation</div></div>
 <div class="card booking-card" id="booking"><div class="eyebrow"><span class="dot"></span> Free consultation</div><h2>Claim your <span class="accent">free audit.</span></h2><p class="intro">Step 1 of 2 · Share your details, then schedule your consultation through Calendly.</p><div class="ff-6ae4d20a710a75e6f8beaeab"
@@ -183,6 +194,18 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
                     </form>
                 </div><p class="form-note">No payment or obligation. Your details are used to arrange and prepare for your audit.</p></div></div>
 </div></section>
+<section class="portfolio-section" aria-labelledby="portfolio-title">
+  <div class="wrap">
+    <div class="portfolio-card">
+      <div class="portfolio-copy">
+        <span class="eyebrow"><span class="dot"></span> Want to see my work?</span>
+        <h2 id="portfolio-title">Explore the <span class="accent">Digital Pramik</span> portfolio.</h2>
+        <p>Browse selected website projects, design concepts and practical digital solutions before we talk about your business.</p>
+      </div>
+      <a class="btn" href="https://pramikmaharjan.com.np/" target="_blank" rel="noopener">View my portfolio ↗</a>
+    </div>
+  </div>
+</section>
 <section class="section" id="benefits"><div class="wrap"><div class="section-head"><div><span class="eyebrow">01 / The value</span><h2>Know what to <span class="accent">fix first.</span></h2></div><p>You’ll leave the call with a prioritized set of recommendations, based on your goals and the information you share.</p></div><div class="cards"><article class="card"><span class="index">01 / Website</span><h3>Make it easier to choose you.</h3><p>Identify problems with your messaging, mobile experience and inquiry journey that may be getting in customers' way.</p></article><article class="card"><span class="index">02 / Content</span><h3>Reach the right people.</h3><p>Find practical content ideas and channels that fit your customers, instead of posting without a clear purpose.</p></article><article class="card"><span class="index">03 / Automation</span><h3>Improve lead follow-up.</h3><p>Explore where simple automation could reduce manual work and help you respond to interested customers.</p></article></div></div></section>
 
 <section class="section" id="process"><div class="wrap"><div class="section-head"><div><span class="eyebrow">02 / The process</span><h2>Simple. <span class="accent">No guesswork.</span></h2></div></div><div class="steps"><article class="step"><span class="index">01</span><h3>Send your request.</h3><p>Submit your details, then use the Calendly button on the confirmation page to choose an available time.</p></article><article class="step"><span class="index">02</span><h3>Talk one-to-one.</h3><p>We'll discuss your business, current marketing, customer journey and what you want to achieve.</p></article><article class="step"><span class="index">03</span><h3>Leave with a direction.</h3><p>We'll identify useful next steps you can prioritize, whether you choose to work with me or not.</p></article></div></div></section>

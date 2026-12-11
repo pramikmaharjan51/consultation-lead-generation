@@ -106,7 +106,7 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 <header class="site-header"><div class="wrap nav"><a class="brand" href="/" aria-label="Pramik Maharjan home"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="brandGrad" x2=".35" y2="1"><stop stop-color="#dcf7a4"/><stop offset="1" stop-color="#a8d24a"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#brandGrad)"/><path d="M17.2 33.6V14.4h8.1a6.7 6.7 0 0 1 0 13.4h-8.1" fill="none" stroke="#101010" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33.4" cy="33" r="3" fill="#101010"/></svg><span>PRAMIK MAHARJAN<span class="accent">.</span></span></a><nav class="links" aria-label="Main navigation"><a href="#benefits">What you get</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="https://pramikmaharjan.com.np/" target="_blank" rel="noopener">Portfolio ↗</a></nav><a class="btn primary" href="#booking">Free consultation ↗</a></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="hero-grid"><div class="pitch"><div class="eyebrow"><span class="dot"></span> Free personalized business audit</div><h1>Find what’s holding<br><span class="accent">your business back.</span></h1><p>Get a free, personalized review of your online presence and a clear plan for what to improve next. No generic templates.</p><ul class="checks"><li>Website &amp; online presence review</li><li>Marketing gaps and customer acquisition opportunities</li><li>Practical AI and automation recommendations</li><li>Prioritized next steps tailored to your business</li></ul><div class="advisor"><img src="https://i.imgur.com/8wZBmZx.jpeg" alt="Pramik Maharjan, web developer and digital marketer" width="68" height="68" decoding="async" onerror="this.hidden=true"><div><strong>Pramik Maharjan</strong><span>Web developer &amp; digital marketer</span><small>Google &amp; IBM training · Direct one-to-one support</small></div></div><div class="actions"><a class="btn primary" href="#booking">Claim my free audit ↗</a><a class="btn" href="#process">How it works ↓</a></div><div class="reassure">30-minute consultation · No payment · No obligation</div></div>
-<div class="card booking-card" id="booking"><div class="eyebrow"><span class="dot"></span> Free consultation</div><h2>Claim your <span class="accent">free audit.</span></h2><p class="intro">Step 1 of 2 · Share your details, then schedule your consultation through Calendly.</p><form id="consultationForm"
+<div class="card booking-card" id="booking"><div class="eyebrow"><span class="dot"></span> Free consultation</div><h2>Claim your <span class="accent">free audit.</span></h2><p class="intro">Send your details to request a free consultation. You can choose a time on the thank-you page.</p><form id="consultationForm"
                       class="consultation-form"
                       action="https://formsubmit.co/dd9b1ab4f8a6fbe100cfcf326e6be030"
                       method="POST"
@@ -152,7 +152,8 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
                         </div>
 
                         <div class="form-group">
-                            <button type="submit" class="btn fd-btn" id="consultationSubmit">Continue to choose a time ↗</button>
+                            <button type="submit" class="btn fd-btn" id="consultationSubmit" disabled>Book Now</button>
+                            <noscript><p>Enable JavaScript to submit your consultation request.</p></noscript>
                         </div>
                     </div>
                     <p id="booking-status" role="status" aria-live="polite" style="font-size:.8rem;color:var(--muted);margin:8px 0"></p>
@@ -180,4 +181,45 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 <div class="mobile-book" id="mobileBook"><a class="btn primary" href="#booking">Claim my free audit ↗</a></div>
 <script>if('IntersectionObserver' in window){const bar=document.getElementById('mobileBook');new IntersectionObserver(entries=>{bar.classList.toggle('hidden',entries[0].isIntersecting)},{threshold:0.05}).observe(document.getElementById('booking'))}</script>
 
+<script>
+(() => {
+  const form = document.getElementById('consultationForm');
+  const button = document.getElementById('consultationSubmit');
+  const status = document.getElementById('booking-status');
+  const endpoint = new URL(form.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+  let submitting = false;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submitting) return;
+
+    submitting = true;
+    button.disabled = true;
+    button.textContent = 'Submitting…';
+    status.textContent = 'Sending your consultation request…';
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, 'true'].includes(result.success)) {
+        throw new Error('Submission was not accepted');
+      }
+
+      window.location.assign('/thank-you.html');
+    } catch {
+      status.textContent = 'We couldn’t confirm your request. Please try again.';
+      button.textContent = 'Book Now';
+      button.disabled = false;
+      submitting = false;
+    }
+  });
+  button.disabled = false;
+})();
+</script>
 </body></html>

@@ -186,8 +186,7 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
   const form = document.getElementById('consultationForm');
   const button = document.getElementById('consultationSubmit');
   const status = document.getElementById('booking-status');
-  const endpoint = new URL(form.action);
-  endpoint.pathname = '/ajax' + endpoint.pathname;
+  const endpoint = '/api/consultation-request';
   let submitting = false;
 
   form.addEventListener('submit', async (event) => {
@@ -204,7 +203,7 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form),
-        signal: AbortSignal.timeout(15000)
+        signal: AbortSignal.timeout(25000)
       });
       const result = await response.json();
       if (!response.ok || ![true, 'true'].includes(result.success)) {

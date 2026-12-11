@@ -186,7 +186,8 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
   const form = document.getElementById('consultationForm');
   const button = document.getElementById('consultationSubmit');
   const status = document.getElementById('booking-status');
-  const endpoint = '/api/consultation-request';
+  const endpoint = new URL(form.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
   let submitting = false;
 
   form.addEventListener('submit', async (event) => {
@@ -201,8 +202,8 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
         signal: AbortSignal.timeout(25000)
       });
       const result = await response.json();

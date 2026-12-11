@@ -31,11 +31,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/api/consultation-request",
-      "destination": "https://formsubmit.co/ajax/dd9b1ab4f8a6fbe100cfcf326e6be030"
-    }
   ]
 }

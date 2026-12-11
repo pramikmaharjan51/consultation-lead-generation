@@ -152,8 +152,7 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
                         </div>
 
                         <div class="form-group">
-                            <button type="submit" class="btn fd-btn" id="consultationSubmit" disabled>Book Now</button>
-                            <noscript><p>Enable JavaScript to submit your consultation request.</p></noscript>
+                            <button type="submit" class="btn fd-btn" id="consultationSubmit">Book Now</button>
                         </div>
                     </div>
                     <p id="booking-status" role="status" aria-live="polite" style="font-size:.8rem;color:var(--muted);margin:8px 0"></p>
@@ -181,45 +180,4 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 <div class="mobile-book" id="mobileBook"><a class="btn primary" href="#booking">Claim my free audit ↗</a></div>
 <script>if('IntersectionObserver' in window){const bar=document.getElementById('mobileBook');new IntersectionObserver(entries=>{bar.classList.toggle('hidden',entries[0].isIntersecting)},{threshold:0.05}).observe(document.getElementById('booking'))}</script>
 
-<script>
-(() => {
-  const form = document.getElementById('consultationForm');
-  const button = document.getElementById('consultationSubmit');
-  const status = document.getElementById('booking-status');
-  const endpoint = new URL(form.action);
-  endpoint.pathname = '/ajax' + endpoint.pathname;
-  let submitting = false;
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (submitting) return;
-
-    submitting = true;
-    button.disabled = true;
-    button.textContent = 'Submitting…';
-    status.textContent = 'Sending your consultation request…';
-
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        signal: AbortSignal.timeout(25000)
-      });
-      const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success)) {
-        throw new Error('Submission was not accepted');
-      }
-
-      window.location.assign('/thank-you.html');
-    } catch {
-      status.textContent = 'We couldn’t confirm your request. Please try again.';
-      button.textContent = 'Book Now';
-      button.disabled = false;
-      submitting = false;
-    }
-  });
-  button.disabled = false;
-})();
-</script>
 </body></html>

@@ -180,7 +180,7 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 <script>if('IntersectionObserver' in window){const bar=document.getElementById('mobileBook');new IntersectionObserver(entries=>{bar.classList.toggle('hidden',entries[0].isIntersecting)},{threshold:0.05}).observe(document.getElementById('booking'))}</script>
 
 <script>
-/* Submit the consultation request in the background, then send the visitor to our own thank-you page. */
+/* Submit with FormData to avoid the JSON CORS preflight, then redirect after acceptance. */
 (function () {
   "use strict";
   var form = document.getElementById("consultationForm");
@@ -205,18 +205,14 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
     if (sending || !form.reportValidity()) return;
 
     var fields = new FormData(form);
-    var payload = {};
-    fields.forEach(function (value, key) {
-      if (key !== "_next") payload[key] = String(value);
-    });
+    var honeypot = String(fields.get("_honey") || "");
+    if (honeypot.trim()) return;
 
-    // Ignore automated submissions caught by the hidden honeypot field.
-    if (payload._honey && payload._honey.trim()) return;
-
-    payload.name = [payload.firstName, payload.lastName].filter(Boolean).join(" ").trim();
-    payload._replyto = (payload.email || "").trim();
-    payload._subject = "New free consultation request — Digital Pramik";
-    payload._url = window.location.href;
+    fields.set("name", [fields.get("firstName"), fields.get("lastName")].filter(Boolean).join(" ").trim());
+    fields.set("_replyto", String(fields.get("email") || "").trim());
+    fields.set("_subject", "New free consultation request — Digital Pramik");
+    fields.set("_url", window.location.href);
+    fields.delete("_next");
 
     sending = true;
     if (button) {
@@ -224,27 +220,25 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
       button.setAttribute("aria-busy", "true");
       button.textContent = "Sending…";
     }
-    showStatus("Sending your request securely…", "pending");
+    showStatus("Sending your request…", "pending");
 
     var controller = new AbortController();
-    var timeout = window.setTimeout(function () { controller.abort(); }, 15000);
+    var timeout = window.setTimeout(function () { controller.abort(); }, 20000);
 
     try {
       var response = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal
+        headers: { "Accept": "application/json" },
+        body: fields,
+        signal: controller.signal,
+        cache: "no-store"
       });
 
       var result;
       try {
         result = await response.json();
       } catch (parseError) {
-        throw new Error("The email service returned an unreadable response. Please try again.");
+        throw new Error("The email service did not return a valid confirmation. Please try again.");
       }
 
       if (!response.ok || !(result.success === true || result.success === "true")) {
@@ -252,15 +246,12 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
       }
 
       if (typeof window.dpTrack === "function") window.dpTrack("audit_lead_confirmed");
-      showStatus("Your request has been sent successfully. Redirecting you to the thank-you page…", "success");
-
-      // Redirect only after FormSubmit confirms the email submission succeeded.
-      window.setTimeout(function () {
-        window.location.assign(thankYouUrl);
-      }, 700);
+      showStatus("Request received. Redirecting…", "success");
+      // No artificial delay: navigate as soon as the email service accepts the submission.
+      window.location.replace(thankYouUrl);
     } catch (error) {
       var message = error && error.name === "AbortError"
-        ? "The request timed out. Please check your connection and try again."
+        ? "The request is taking too long. Please check your connection and try again."
         : (error && error.message ? error.message : "Something went wrong. Please try again.");
       showStatus(message, "error");
       sending = false;

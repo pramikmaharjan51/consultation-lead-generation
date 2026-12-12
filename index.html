@@ -180,7 +180,7 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 <script>if('IntersectionObserver' in window){const bar=document.getElementById('mobileBook');new IntersectionObserver(entries=>{bar.classList.toggle('hidden',entries[0].isIntersecting)},{threshold:0.05}).observe(document.getElementById('booking'))}</script>
 
 <script>
-/* Submit with FormData to avoid the JSON CORS preflight, then redirect after acceptance. */
+/* Use FormSubmit's URL-encoded AJAX path to avoid an extra JSON CORS preflight. */
 (function () {
   "use strict";
   var form = document.getElementById("consultationForm");
@@ -204,15 +204,17 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
     event.preventDefault();
     if (sending || !form.reportValidity()) return;
 
-    var fields = new FormData(form);
-    var honeypot = String(fields.get("_honey") || "");
-    if (honeypot.trim()) return;
+    var formData = new FormData(form);
+    if (String(formData.get("_honey") || "").trim()) return;
 
-    fields.set("name", [fields.get("firstName"), fields.get("lastName")].filter(Boolean).join(" ").trim());
-    fields.set("_replyto", String(fields.get("email") || "").trim());
-    fields.set("_subject", "New free consultation request — Digital Pramik");
-    fields.set("_url", window.location.href);
-    fields.delete("_next");
+    var payload = new URLSearchParams();
+    formData.forEach(function (value, key) {
+      if (key !== "_next") payload.append(key, String(value));
+    });
+    payload.set("name", [formData.get("firstName"), formData.get("lastName")].filter(Boolean).join(" ").trim());
+    payload.set("_replyto", String(formData.get("email") || "").trim());
+    payload.set("_subject", "New free consultation request — Digital Pramik");
+    payload.set("_url", window.location.href);
 
     sending = true;
     if (button) {
@@ -228,8 +230,11 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
     try {
       var response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Accept": "application/json" },
-        body: fields,
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+          "Accept": "application/json"
+        },
+        body: payload.toString(),
         signal: controller.signal,
         cache: "no-store"
       });
@@ -247,7 +252,6 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 
       if (typeof window.dpTrack === "function") window.dpTrack("audit_lead_confirmed");
       showStatus("Request received. Redirecting…", "success");
-      // No artificial delay: navigate as soon as the email service accepts the submission.
       window.location.replace(thankYouUrl);
     } catch (error) {
       var message = error && error.name === "AbortError"

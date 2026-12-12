@@ -108,10 +108,12 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 <section class="hero"><div class="wrap"><div class="hero-grid"><div class="pitch"><div class="eyebrow"><span class="dot"></span> Free personalized business audit</div><h1>Find what’s holding<br><span class="accent">your business back.</span></h1><p>Get a free, personalized review of your online presence and a clear plan for what to improve next. No generic templates.</p><ul class="checks"><li>Website &amp; online presence review</li><li>Marketing gaps and customer acquisition opportunities</li><li>Practical AI and automation recommendations</li><li>Prioritized next steps tailored to your business</li></ul><div class="advisor"><img src="https://i.imgur.com/8wZBmZx.jpeg" alt="Pramik Maharjan, web developer and digital marketer" width="68" height="68" decoding="async" onerror="this.hidden=true"><div><strong>Pramik Maharjan</strong><span>Web developer &amp; digital marketer</span><small>Google &amp; IBM training · Direct one-to-one support</small></div></div><div class="actions"><a class="btn primary" href="#booking">Claim my free audit ↗</a><a class="btn" href="#process">How it works ↓</a></div><div class="reassure">30-minute consultation · No payment · No obligation</div></div>
 <div class="card booking-card" id="booking"><div class="eyebrow"><span class="dot"></span> Free consultation</div><h2>Claim your <span class="accent">free audit.</span></h2><p class="intro">Send your details to request a free consultation. You can choose a time on the thank-you page.</p><form id="consultationForm"
                       class="consultation-form"
-                      action="https://formsubmit.co/ajax/dd9b1ab4f8a6fbe100cfcf326e6be030"
+                      action="https://formsubmit.co/dd9b1ab4f8a6fbe100cfcf326e6be030"
                       method="POST"
                       accept-charset="UTF-8">
                     <input type="hidden" name="_subject" value="New free consultation request — Digital Pramik">
+                    <input type="hidden" name="_next" value="https://consultation.pramikmaharjan.com.np/thank-you.html">
+                    <input type="hidden" name="_url" value="https://consultation.pramikmaharjan.com.np/">
                     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"
                            style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
@@ -180,93 +182,41 @@ src="https://www.facebook.com/tr?id=2180993442498247&ev=PageView&noscript=1"
 <script>if('IntersectionObserver' in window){const bar=document.getElementById('mobileBook');new IntersectionObserver(entries=>{bar.classList.toggle('hidden',entries[0].isIntersecting)},{threshold:0.05}).observe(document.getElementById('booking'))}</script>
 
 <script>
-/* Use FormSubmit's URL-encoded AJAX path to avoid an extra JSON CORS preflight. */
+/* Native HTML POST: avoids browser CORS/fetch timeouts; FormSubmit redirects to our own thank-you page. */
 (function () {
   "use strict";
   var form = document.getElementById("consultationForm");
   if (!form) return;
-
   var button = document.getElementById("consultationSubmit");
   var status = document.getElementById("booking-status");
-  var endpoint = "https://formsubmit.co/ajax/dd9b1ab4f8a6fbe100cfcf326e6be030";
-  var thankYouUrl = "/thank-you.html";
-  var originalButtonHtml = button ? button.innerHTML : "Book Now";
   var sending = false;
 
-  function showStatus(message, type) {
-    if (!status) return;
-    status.textContent = message;
-    status.style.color = type === "success" ? "var(--lime)" :
-      type === "error" ? "#ff9292" : "var(--muted)";
-  }
-
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    if (sending || !form.reportValidity()) return;
-
-    var formData = new FormData(form);
-    if (String(formData.get("_honey") || "").trim()) return;
-
-    var payload = new URLSearchParams();
-    formData.forEach(function (value, key) {
-      if (key !== "_next") payload.append(key, String(value));
-    });
-    payload.set("name", [formData.get("firstName"), formData.get("lastName")].filter(Boolean).join(" ").trim());
-    payload.set("_replyto", String(formData.get("email") || "").trim());
-    payload.set("_subject", "New free consultation request — Digital Pramik");
-    payload.set("_url", window.location.href);
-
+  form.addEventListener("submit", function (event) {
+    if (sending) {
+      event.preventDefault();
+      return;
+    }
+    if (!form.reportValidity()) {
+      event.preventDefault();
+      return;
+    }
+    var honeypot = form.querySelector('[name="_honey"]');
+    if (honeypot && honeypot.value.trim()) {
+      event.preventDefault();
+      return;
+    }
     sending = true;
     if (button) {
       button.disabled = true;
       button.setAttribute("aria-busy", "true");
       button.textContent = "Sending…";
     }
-    showStatus("Sending your request…", "pending");
-
-    var controller = new AbortController();
-    var timeout = window.setTimeout(function () { controller.abort(); }, 20000);
-
-    try {
-      var response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-          "Accept": "application/json"
-        },
-        body: payload.toString(),
-        signal: controller.signal,
-        cache: "no-store"
-      });
-
-      var result;
-      try {
-        result = await response.json();
-      } catch (parseError) {
-        throw new Error("The email service did not return a valid confirmation. Please try again.");
-      }
-
-      if (!response.ok || !(result.success === true || result.success === "true")) {
-        throw new Error(result.message || result.error || "Your request could not be sent. Please try again.");
-      }
-
-      if (typeof window.dpTrack === "function") window.dpTrack("audit_lead_confirmed");
-      showStatus("Request received. Redirecting…", "success");
-      window.location.replace(thankYouUrl);
-    } catch (error) {
-      var message = error && error.name === "AbortError"
-        ? "The request is taking too long. Please check your connection and try again."
-        : (error && error.message ? error.message : "Something went wrong. Please try again.");
-      showStatus(message, "error");
-      sending = false;
-      if (button) {
-        button.disabled = false;
-        button.removeAttribute("aria-busy");
-        button.innerHTML = originalButtonHtml;
-      }
-    } finally {
-      window.clearTimeout(timeout);
+    if (status) {
+      status.textContent = "Submitting your request securely…";
+      status.style.color = "var(--muted)";
     }
+    if (typeof window.dpTrack === "function") window.dpTrack("audit_lead_submit");
+    // Do not preventDefault: the browser performs the normal POST and follows FormSubmit's 303 to our thank-you URL.
   });
 })();
 </script>

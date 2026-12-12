@@ -86,20 +86,32 @@ module.exports = async function handler(req, res) {
       signal: controller.signal
     });
 
-    let result;
+    const contentType = upstream.headers.get("content-type") || "";
+    const rawResponse = await upstream.text();
+    let result = null;
     try {
-      result = await upstream.json();
+      result = JSON.parse(rawResponse);
     } catch (_) {
-      throw new Error("The email service returned an unexpected response.");
+      console.error("FormSubmit returned non-JSON", {
+        status: upstream.status,
+        contentType,
+        responsePreview: rawResponse.slice(0, 240)
+      });
     }
 
-    const accepted = upstream.ok &&
+    const accepted = upstream.ok && result &&
       (result.success === true || result.success === "true");
 
     if (!accepted) {
+      console.error("FormSubmit rejected lead submission", {
+        status: upstream.status,
+        contentType,
+        success: result && result.success,
+        message: result && (result.message || result.error)
+      });
       return sendJson(res, 502, {
         success: false,
-        message: "Your request could not be delivered right now. Please try again."
+        message: "The email provider rejected the submission. Please try again shortly."
       });
     }
 
@@ -112,6 +124,11 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 200, { success: true });
   } catch (error) {
     const timedOut = error && error.name === "AbortError";
+    console.error("Lead submission upstream request failed", {
+      name: error && error.name,
+      message: error && error.message,
+      timedOut
+    });
     return sendJson(res, timedOut ? 504 : 502, {
       success: false,
       message: timedOut
